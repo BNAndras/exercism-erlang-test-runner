@@ -1,8 +1,8 @@
-FROM hexpm/erlang:29.1-alpine-3.24.2 AS erlang
+FROM hexpm/erlang:29.2-alpine-3.24.4 AS erlang
 
 WORKDIR /app
 
-ENV REBAR_VERSION=3.27.0
+ENV REBAR_VERSION=3.28.0
 
 FROM erlang AS downloader
 
@@ -24,11 +24,8 @@ FROM erlang AS runner
 
 RUN apk --no-cache add jq
 
-COPY --from=builder /app/_build/default/lib/erl_exercism /opt/erl_exercism
 COPY --from=builder /app/_build/default/bin/erlang_test_runner /opt/test-runner/bin/
 COPY bin/run.sh /opt/test-runner/bin/run.sh
-
-ENV ERL_LIBS=/opt/erl_exercism
 
 # Resolve host names from files only, so boot never waits on DNS (see inetrc)
 COPY inetrc /opt/test-runner/inetrc

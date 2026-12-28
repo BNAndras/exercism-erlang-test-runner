@@ -172,8 +172,8 @@ check_result(Config) ->
     ct:log("Testresults: ~p", [R]),
     {Features, Status}.
 
-'$handle_undefined_function'(F, A) ->
-    case {lists:member(F, ?EXERCISES), A} of
+'$handle_undefined_function'(E, A) ->
+    case {lists:member(E, ?EXERCISES), A} of
         {true, [Config]} ->
             run_docker(Config),
             {F, S} = check_result(Config),

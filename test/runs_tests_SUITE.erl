@@ -20,7 +20,9 @@
     two_fer/1
 ]).
 
--define(assertFeatures(Expr), ?assertMatch(#{features := #{tests := [<<"results_per_test">>]}}, Expr)).
+-define(assertFeatures(Expr),
+    ?assertMatch(#{features := #{tests := [<<"results_per_test">>]}}, Expr)
+).
 -define(assertTopLevel(Status, Expr),
     ?assertFeatures(Expr),
     ?assertMatch(#{status := Status}, Expr)
